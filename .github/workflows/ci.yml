@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name: CI Live Score
 on:
   push:
@@ -24,3 +25,31 @@ jobs:
       - name: Tests
         run: phpp tests/run.php
         
+=======
+name: CI Live Score
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Lint
+        run: php tests/lintt.php
+  tests:
+    needs: lin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Tests
+        run: phpp tests/run.php
+        
+>>>>>>> 181eae7323ffc20f34ec88b1630cb9631bc9343c
