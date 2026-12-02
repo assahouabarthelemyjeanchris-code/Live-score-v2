@@ -18,7 +18,15 @@ function verifier(string $nom, bool $condition, string $detail = ''): void
     }
 }
 
-$matchs = json_decode(file_get_contents(__DIR__ . '/../data/matchs.json'), true);
+$matchs = [
+    ['dom' => 'Compilateurs', 'ext' => 'Debuggers', 'sd' => 3, 'se' => 1],
+    ['dom' => 'Serveurs',     'ext' => 'Routeurs',  'sd' => 1, 'se' => 1],
+    ['dom' => 'Compilateurs', 'ext' => 'Serveurs',  'sd' => 2, 'se' => 0],
+    ['dom' => 'Debuggers',    'ext' => 'Routeurs',  'sd' => 3, 'se' => 1],
+    ['dom' => 'Compilateurs', 'ext' => 'Routeurs',  'sd' => 2, 'se' => 1],
+    ['dom' => 'Debuggers',    'ext' => 'Serveurs',  'sd' => 2, 'se' => 2],
+];
+
 $c = Classement::calculer($matchs);
 verifier('le classement contient 4 equipes', count($c) === 4, 'obtenu ' . count($c));
 verifier('le leader est Compilateurs', $c[0]['nom'] === 'Compilateurs', 'obtenu ' . $c[0]['nom']);
